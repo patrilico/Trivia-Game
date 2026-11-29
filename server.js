@@ -4,7 +4,6 @@ const express = require('express');
 const app = express();
 const http = require('http').createServer(app);
 const io = require('socket.io')(http);
-const QRCode = require('qrcode');
 const os = require('os');
 const questionBanks = require('./question-banks');
 
@@ -173,3 +172,4 @@ io.on('connection', socket => {
 http.listen(PORT, () => {
   console.log(`Server running on port ${PORT}. Visit http://localhost:${PORT} or scan QR to join.`);
 });
+
