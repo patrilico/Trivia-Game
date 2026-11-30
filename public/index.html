@@ -11,13 +11,14 @@
 <body>
   <!-- Name Screen -->
   <div id="name-screen" class="screen">
+    <div class="brand">Live Trivia</div>
     <h1>Welcome to Trivia Game</h1>
-    <!-- QR Code for easy join -->
-    <img id="qrCode" alt="Scan to join" style="max-width:200px; margin:10px auto; display:block;" />
-    <label for="bankSelect" style="display:block; margin-top:10px;">Choose Game</label>
+    <p class="subtitle">Pick a game, enter your name, and race your friends to the top.</p>
+    <label for="bankSelect" class="field-label">Choose Game</label>
     <select id="bankSelect"></select>
-    <div id="bankNotice" style="font-size:0.9rem; margin-top:6px;"></div>
-    <input type="text" id="nameInput" placeholder="Enter your name">
+    <div id="bankNotice"></div>
+    <label for="nameInput" class="field-label">Your Name</label>
+    <input type="text" id="nameInput" placeholder="Enter your name" maxlength="24" autocomplete="off">
     <!-- Button must have id joinBtn to match script.js -->
     <button id="joinBtn">Join Game</button>
   </div>
@@ -25,6 +26,7 @@
   <!-- Ready Screen -->
   <div id="ready-screen" class="screen" style="display:none;">
     <h2>Hello, <span id="playerNameDisplay"></span>!</h2>
+    <p class="subtitle">The game begins once every player is ready.</p>
     <!-- Button must have id readyBtn -->
     <button id="readyBtn">Ready to Start</button>
   </div>
@@ -32,10 +34,10 @@
   <!-- Game Area -->
   <div id="game-area" class="screen" style="display:none;">
     <header>
-      <div style="display:flex; align-items:center; gap:10px;">
+      <div class="timer-group">
         <div id="timer-container">
-          <div id="timer"></div>
           <div id="progress-bar"></div>
+          <div id="timer"></div>
         </div>
         <div id="countdownLabel"></div>
       </div>
@@ -48,11 +50,11 @@
     </main>
 
     <!-- Points Earned Display -->
-    <div id="pointsEarned" style="font-size:1.2rem; margin:10px 0; display:none; font-weight:600; text-align:center;"></div>
+    <div id="pointsEarned" style="display:none;"></div>
 
-    <aside id="scoreboardArea" style="display:flex; flex-direction:column; align-items:center;">
+    <aside id="scoreboardArea">
       <h2>Scoreboard</h2>
-      <ul id="scoreboard" style="display:flex; justify-content:center; flex-wrap:wrap; gap:10px; padding:0; margin:0; list-style:none; width:100%; max-width:400px;"></ul>
+      <ul id="scoreboard"></ul>
     </aside>
   </div>
 

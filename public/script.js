@@ -1,15 +1,6 @@
 // public/script.js
 
-// 1. Fetch the QR code for easy device join
-fetch('/qr')
-  .then(res => res.json())
-  .then(({ qr }) => {
-    const qrImg = document.getElementById('qrCode');
-    if (qrImg) qrImg.src = qr;
-  })
-  .catch(err => console.error('QR fetch error:', err));
-
-// 2. Socket.IO client setup
+// 1. Socket.IO client setup
 const socket = io();
 let playerName = '';
 let selectedAnswer = null;
@@ -52,7 +43,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function updateBankNotice(info) {
     if (!bankNotice) return;
-    bankNotice.innerText = `Current game: ${info.bankName} (${info.questionCount} questions)`;
+    bankNotice.innerText = `Current game: ${info.bankName || info.name} (${info.questionCount} questions)`;
   }
 
   function setBankOptions(banks, activeBankId) {
